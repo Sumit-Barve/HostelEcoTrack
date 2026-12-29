@@ -1,0 +1,11 @@
+{
+  "extends": "expo/tsconfig.base",
+  "exclude": ["backend", "node_modules"],
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

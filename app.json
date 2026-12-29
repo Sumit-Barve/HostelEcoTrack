@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "WasteSmart Dev",
+    "slug": "wastesmart-vesit-dev",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/dev.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#09090b",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wastesmart.vesitdev"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/dev.png",
+        "backgroundColor": "#122638"
+      },
+      "package": "com.wastesmart.vesitdev",
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset"
+    ],
+    "scheme": "wastesmartvesitdev",
+    "newArchEnabled": true,
+    "extra": {
+      "router": {}
+    },
+    "updates": {
+      "enabled": false,
+      "checkAutomatically": "NEVER"
+    }
+  }
+}
