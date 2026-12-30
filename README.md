@@ -6,17 +6,13 @@
 
 WasteSmart is a VESIT team project developed in connection with BMC. Residents can request cleaning and review the result. Wardens can dispatch staff and see which bins need attention. Mess staff can offer leftover meals to students who live off campus.
 
-## Team contributions and restoration
-
-### My contribution · [Sumit Barve](https://github.com/Sumit-Barve)
+## My contribution · [Sumit Barve](https://github.com/Sumit-Barve)
 
 I developed the mobile app, wrote the Arduino firmware for a physical smart bin and integrated the sensor readings into the app. The bin used an ultrasonic sensor to measure distance. I used Firebase Realtime Database to share readings with the app and inspected them in the Firebase console.
 
-| Original hardware prototype | Restored application in this repository |
-|---|---|
-| Ultrasonic sensor → Arduino firmware → Firebase Realtime Database → mobile app | Simulated bin readings → offline store or local API → mobile app |
+**Smart bin demo**
 
-**This repository runs independently of that hardware.** The recovered source does not contain the original Firebase integration or device firmware. Both the offline demo and the local API use simulated readings. The Express and MongoDB API was built during restoration. It is separate from the original sensor system.
+The offline demo and the local API simulate bin readings so you can explore fill levels and alerts without hardware or Firebase credentials.
 
 ## See the workflow
 
@@ -135,4 +131,4 @@ node tests/mobile-api.cjs
 - The local API is intended for development. Public hosting, production authentication deployment and real sensor ingestion are outside this build.
 - The mobile dependency tree has outstanding advisories. See [verification and known limitations](docs/verification.md) before considering deployment.
 
-Future work includes reconnecting a test bin through an isolated Firebase project, checking sensor freshness and validating QR pickup with a camera.
+Future work includes adding an optional live Firebase feed, checking the age of sensor readings and validating QR pickup with a camera.

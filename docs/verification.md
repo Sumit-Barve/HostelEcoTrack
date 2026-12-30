@@ -35,4 +35,6 @@ The server and integration tests use their own local database. See [API setup](.
 
 The last npm audit on 29 December 2026 reported 8 high and 11 moderate mobile dependency findings and zero backend findings. These counts include parent dependencies. Review the URL parsing path in Expo Router, the SVG dependency tree and the Expo CLI and Metro tools before deployment. Rerun npm audit in both package directories. Use trusted assets and keep development servers on loopback.
 
-Expo Doctor passed 17 of 18 checks. This repository maintains the native Android project alongside app.json, so changes to permissions, app identity and icons need to be verified in both places. The original Firebase and Arduino prototype is outside this test scope.
+Expo Doctor passed 17 of 18 checks. This repository maintains the native Android project alongside app.json, so changes to permissions, app identity and icons need to be verified in both places.
+
+Bin tests use simulated readings. They do not verify physical sensors or Firebase connectivity.
