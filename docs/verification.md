@@ -6,7 +6,7 @@ Tested on Windows with Node.js 26.15.1, Expo SDK 54, Edge and an Android API 36 
 |---|---|
 | Fresh mobile installation | npm ci, TypeScript and web export passed |
 | Mobile suite | 20 tests passed |
-| Backend | TypeScript build and 24 tests passed |
+| Backend | TypeScript build passed. All 25 tests passed in five consecutive runs after enabling journaled writes. |
 | Mobile store to API | 4 test results passed, including the parent suite |
 | Browser | Five roles restored sessions after page reload. Cleaning, meal reservation and reset ran at 320 px width. |
 | Android Expo Go | Five roles used the loopback API. A premature submission failed, then the assigned leader submitted after the test API clock advanced. A student rated the work and the warden resolved it. |
@@ -14,6 +14,10 @@ Tested on Windows with Node.js 26.15.1, Expo SDK 54, Edge and an Android API 36 
 | Standalone Android | A local Dev build passed package, permission and signature checks. Standalone launch and camera scanning remain untested. |
 
 [Staff assignment](android/screenshots/review-staff.png) · [Student review](android/screenshots/review-verify.png) · [Completed job](android/screenshots/review-history.png) · [Redeemed meal](android/screenshots/review-redeemed.png)
+
+### Cleaning status after a restart
+
+During repeated Windows tests, a resolved cleaning record occasionally returned an earlier status after an immediate database restart. The local connection now requests journal acknowledgement for each write. A regression check verifies this setting, and the workflow test restarts MongoDB and checks the status, assigned leader and rating. All five reruns on 30 December 2026 retained the completed record.
 
 ## Repeat the browser checks
 

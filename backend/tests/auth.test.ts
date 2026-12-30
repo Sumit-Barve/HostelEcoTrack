@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
+import mongoose from 'mongoose';
 import { createApp } from '../src/app.js';
 import { startDatabase } from '../src/database.js';
 
@@ -17,6 +18,11 @@ test('local MongoDB and authenticated API', async (t) => {
   };
   let close = await startDatabase(true);
   try {
+    await t.test('the local database requires journaled writes before acknowledgement', () => {
+      const concern = mongoose.connection.getClient().options.writeConcern;
+      assert.equal(concern?.w, 1);
+      assert.equal(concern?.journal, true);
+    });
     const api = request(await createApp());
     await api.get('/health').expect(200, { ready: true });
     await t.test('privileged registration and point injection denied', async () => {

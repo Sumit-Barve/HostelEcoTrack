@@ -77,6 +77,9 @@ export async function startDatabase(test = false) {
       user: 'mobileApi',
       pass: keys.app,
       authSource: dbName,
+      // The local Windows process can stop immediately after an API response.
+      // Wait for WiredTiger's journal before acknowledging each write.
+      writeConcern: { w: 1, journal: true },
       serverSelectionTimeoutMS: 5000,
     });
     pickupKey = key;
